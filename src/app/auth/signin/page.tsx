@@ -17,18 +17,20 @@ export default function SignInPage() {
     setError("");
     setLoading(true);
 
-    const { error } = await signIn.email(
+    const { data, error } = await signIn.email(
       {
         email,
         password,
-        callbackURL: "/dashboard/patient",
       },
       {
         onRequest: () => {
           setLoading(true);
         },
-        onSuccess: () => {
-          router.push("/dashboard/patient");
+        onSuccess: async (ctx) => {
+          // Redirect based on user role
+          const userRole = ctx.data?.user?.role;
+          const redirectUrl = userRole === "PHARMACIST" ? "/dashboard/pharmacist" : "/dashboard/patient";
+          router.push(redirectUrl);
         },
         onError: (ctx) => {
           setError(ctx.error.message || "Erreur de connexion");

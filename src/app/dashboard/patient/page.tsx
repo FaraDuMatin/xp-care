@@ -202,11 +202,11 @@ export default function PatientDashboard() {
         <div className="text-center mb-6">
           <h3 className="text-lg font-bold text-gray-900 mb-1">Niveau {stats.level}</h3>
           <p className="text-xs text-gray-600">
-            {stats.currentLevelXP} / {stats.xpForNextLevel} XP
+            {((stats.currentLevelXP / stats.xpForNextLevel) * 100).toFixed(0)} %
           </p>
         </div>
         
-        <div className="relative w-20 h-96 bg-gray-200 rounded-full overflow-hidden">
+        <div className="relative w-10 h-96 bg-gray-200 rounded-full overflow-hidden">
           <div
             className="absolute bottom-0 w-full bg-linear-to-t from-green-600 to-green-300 rounded-full transition-all duration-500"
             style={{

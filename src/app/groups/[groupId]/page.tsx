@@ -163,7 +163,7 @@ export default function GroupDetailPage({
                 className="flex items-center gap-4 p-4 bg-gray-50 rounded-xl hover:bg-gray-100 transition"
               >
                 {/* Rank */}
-                <div className="flex-shrink-0 w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold">
+                <div className="shrink-0 w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold">
                   {index + 1}
                 </div>
 
@@ -178,19 +178,19 @@ export default function GroupDetailPage({
                 <div className="flex gap-4 text-sm">
                   <div className="flex items-center gap-1">
                     <Trophy className="w-4 h-4 text-yellow-600" />
-                    <span className="font-semibold">Niv. {member.level}</span>
+                    <span className="text-gray-700">Niv. {member.level}</span>
                   </div>
                   <div className="flex items-center gap-1">
                     <Target className="w-4 h-4 text-blue-600" />
-                    <span>{member.constance}%</span>
+                    <span className="text-gray-700">{member.constance}%</span>
                   </div>
                   <div className="flex items-center gap-1">
                     <Trophy className="w-4 h-4 text-purple-600" />
-                    <span>{member.points} XP</span>
+                    <span className="text-gray-700">{member.points} XP</span>
                   </div>
                   <div className="flex items-center gap-1">
                     <Calendar className="w-4 h-4 text-green-600" />
-                    <span>{member.daysTracked}j</span>
+                    <span className="text-gray-700">{member.daysTracked}j</span>
                   </div>
                 </div>
               </div>

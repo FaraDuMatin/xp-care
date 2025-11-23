@@ -129,6 +129,11 @@ export async function DELETE(
 
     const { groupId } = await params;
 
+    // Delete all group memberships first, then the group
+    await prisma.groupMembership.deleteMany({
+      where: { groupId },
+    });
+
     await prisma.group.delete({
       where: { id: groupId },
     });

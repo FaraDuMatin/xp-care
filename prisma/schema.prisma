@@ -76,17 +76,20 @@ model Verification {
 }
 
 model PatientProfile {
-  id     String @id @default(cuid())
-  userId String @unique
-  user   User   @relation(fields: [userId], references: [id])
+  id            String  @id @default(cuid())
+  userId        String  @unique
+  pharmacistId  String?
+  user          User    @relation(fields: [userId], references: [id])
+  pharmacist    PharmacistProfile? @relation("PatientPharmacist", fields: [pharmacistId], references: [id])
 
   progress Progress[]
 }
 
 model PharmacistProfile {
-  id     String @id @default(cuid())
-  userId String @unique
-  user   User   @relation(fields: [userId], references: [id])
+  id       String @id @default(cuid())
+  userId   String @unique
+  user     User   @relation(fields: [userId], references: [id])
+  patients PatientProfile[] @relation("PatientPharmacist")
 }
 
 model Group {
